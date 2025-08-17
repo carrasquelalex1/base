@@ -1,47 +1,100 @@
-# Herramienta de Consulta de Base de Datos con Lenguaje Natural
+# Herramienta de Análisis de Datos con Lenguaje Natural
 
 ## Descripción
 
-Esta es una herramienta web desarrollada en PHP que permite a los usuarios interactuar con una base de datos (MySQL/MariaDB o PostgreSQL) utilizando preguntas en lenguaje natural. La aplicación traduce la pregunta del usuario a una consulta SQL válida utilizando la API de Google Gemini, la ejecuta en la base de datos y muestra los resultados.
+Esta es una herramienta web desarrollada en PHP que permite a los usuarios interactuar con bases de datos (MySQL/MariaDB o PostgreSQL) o archivos de datos (CSV, Excel) utilizando preguntas en lenguaje natural. La aplicación utiliza la API de Google Gemini para traducir las preguntas a consultas SQL o para analizar directamente los datos de los archivos, mostrando los resultados de manera clara y organizada.
 
 ## Funcionalidades Principales
 
-*   **Conexión a Base de Datos:**
-    *   Permite la conexión a bases de datos MySQL/MariaDB y PostgreSQL.
-    *   Guarda las credenciales de conexión en la sesión del usuario para una experiencia persistente.
-    *   Incluye un botón para desconectar y eliminar los datos de la sesión.
+### Conexión a Base de Datos
+*   **Soporte para múltiples bases de datos:**
+    *   MySQL/MariaDB y PostgreSQL
+    *   Almacenamiento seguro de credenciales en la sesión del usuario
+    *   Interfaz intuitiva para conexión/desconexión
 
-*   **Traducción de Lenguaje Natural a SQL:**
-    *   El usuario introduce una pregunta (ej. "¿Cuántos usuarios se registraron el mes pasado?").
-    *   La aplicación envía la pregunta, junto con el esquema de la base de datos, a la API de Google Gemini (modelo `gemini-1.5-flash-latest`).
-    *   Recibe y muestra la consulta SQL generada por la IA.
+*   **Análisis de Archivos:**
+    *   Soporte para archivos CSV y Excel (XLS/XLSX)
+    *   Procesamiento automático de múltiples hojas en archivos Excel
+    *   Visualización clara de los resultados del análisis
 
-*   **Ejecución y Visualización de Resultados:**
-    *   Ejecuta automáticamente la consulta SQL generada en la base de datos conectada.
-    *   Muestra los resultados en una tabla HTML estilizada.
-    *   Maneja los casos en que la consulta no devuelve resultados.
+*   **Traducción de Lenguaje Natural:**
+    *   Integración con la API de Google Gemini (modelo `gemini-1.5-flash-latest`)
+    *   Para bases de datos: Traduce preguntas a consultas SQL
+    *   Para archivos: Analiza el contenido y responde preguntas sobre los datos
 
-*   **Introspección de Esquema:**
-    *   Al conectarse, la herramienta analiza y extrae el esquema de la base de datos (tablas, columnas y relaciones).
-    *   Muestra el esquema detallado en una sección desplegable para referencia del usuario.
+*   **Visualización de Datos:**
+    *   Resultados tabulares para consultas SQL
+    *   Respuestas formateadas para análisis de archivos
+    *   Visualización del esquema de la base de datos
+
+*   **Gestión de Archivos:**
+    *   Carga segura de archivos
+    *   Procesamiento temporal en el servidor
+    *   Limpieza automática de archivos temporales
 
 *   **Archivos del Proyecto:**
-    *   `index.php`: Contiene toda la lógica de la aplicación, desde el formulario de conexión hasta la interfaz de consulta y la comunicación con la API.
-    *   `disconnect.php`: Script simple que destruye la sesión del usuario, cerrando la conexión a la base de datos de forma segura.
+    *   `index.php`: Página principal con los formularios de conexión y consulta
+    *   `analizar_archivo.php`: Procesa archivos CSV/Excel y los analiza con IA
+    *   `disconnect.php`: Cierra la sesión y las conexiones de forma segura
 
 ## Configuración y Uso
 
-1.  **Clave de API de Google AI:** Para que la funcionalidad de traducción funcione, necesitas una clave de API de Google AI. Puedes obtenerla en [Google AI Studio](https://aistudio.google.com/app/apikey).
-2.  **Interfaz de Consulta:** Una vez conectado a la base de datos, aparecerá un campo para introducir tu clave de API. Esta clave se guarda en la sesión para no tener que introducirla repetidamente.
+### Para Bases de Datos:
+1.  **Conexión a la base de datos:**
+    *   Completa el formulario de conexión con los datos de tu servidor
+    *   La aplicación recordará tu conexión durante la sesión
+    *   Usa el botón de desconexión para cerrar la sesión de forma segura
 
-## Requisitos Locales
+2.  **Realizar consultas:**
+    *   Ingresa tu pregunta en lenguaje natural
+    *   La aplicación generará y ejecutará la consulta SQL correspondiente
+    *   Los resultados se mostrarán en una tabla interactiva
 
-Para ejecutar este proyecto localmente, es necesario tener un entorno de servidor web con PHP.
+### Para Archivos:
+1.  **Carga de archivos:**
+    *   Selecciona un archivo CSV o Excel (XLS/XLSX)
+    *   Ingresa tu pregunta sobre los datos del archivo
+    *   La aplicación analizará el contenido y generará una respuesta
 
-*   **Servidor:** Apache, Nginx, o similar.
-*   **PHP:** Versión 7.4 o superior.
-*   **Extensiones de PHP:**
-    *   `pdo`: Para la conexión a la base de datos.
-    *   `pdo_mysql` o `pdo_pgsql`: Dependiendo de la base de datos que desees utilizar.
-    *   `curl`: Para realizar las llamadas a la API de Google.
-*   **Instalación:** Coloca los archivos del proyecto en el directorio raíz de tu servidor (p. ej., `/var/www/html/`).
+### Configuración Requerida:
+*   **Clave de API de Google AI:** Necesaria para el procesamiento de lenguaje natural. Obtén una en [Google AI Studio](https://aistudio.google.com/app/apikey)
+*   **La clave de API** se guarda en la sesión para no tener que introducirla repetidamente
+
+## Requisitos del Sistema
+
+### Servidor Web
+*   **Servidor:** Apache, Nginx, o similar
+*   **PHP:** Versión 7.4 o superior
+*   **Espacio en disco:** Suficiente para almacenar temporalmente los archivos subidos
+
+### Extensiones PHP Requeridas
+*   **Para bases de datos:**
+    *   `pdo`: Para la conexión a la base de datos
+    *   `pdo_mysql` o `pdo_pgsql`: Dependiendo de la base de datos que utilices
+*   **Para archivos:**
+    *   `fileinfo`: Para la validación de tipos de archivo
+    *   `zip`: Para manejar archivos Excel (XLSX)
+    *   `xml`: Requerido por PhpSpreadsheet
+*   **General:**
+    *   `curl`: Para realizar las llamadas a la API de Google
+    *   `json`: Para el manejo de respuestas JSON
+
+### Dependencias
+*   **PhpSpreadsheet:** Para el manejo de archivos Excel
+  ```bash
+  composer require phpoffice/phpspreadsheet
+  ```
+
+### Instalación
+1. Clona o descarga el repositorio en el directorio raíz de tu servidor (p. ej., `/var/www/html/`)
+2. Instala las dependencias con Composer:
+   ```bash
+   composer install
+   ```
+3. Asegúrate de que el directorio tenga los permisos adecuados para la escritura de archivos temporales
+4. Accede a la aplicación a través de tu navegador web
+
+## Limitaciones
+*   Para archivos grandes, el rendimiento puede verse afectado
+*   Los archivos Excel solo procesarán las primeras 100 filas de cada hoja
+*   Se recomienda usar archivos menores a 10MB para un mejor rendimiento

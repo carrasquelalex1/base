@@ -322,7 +322,46 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action'])) {
 
 <main>
     <div class="container">
-        <h4 class="center-align">Herramienta de Consulta de Base de Datos</h4>
+        <h4 class="center-align">Consulta Inteligente de Datos</h4>
+
+        <!-- File Query Form -->
+        <div class="row">
+            <div class="col s12">
+                <div class="card-panel">
+                    <h5 class="center-align">Consultar Archivo (Excel, CSV)</h5>
+                    <form method="POST" action="analizar_archivo.php" enctype="multipart/form-data" id="file-query-form">
+                        <div class="input-field">
+                            <input id="api_key_file" name="api_key" type="password" value="<?php echo isset($_SESSION['api_key']) ? htmlspecialchars($_SESSION['api_key']) : ''; ?>" required>
+                            <label for="api_key_file">Google AI API Key</label>
+                        </div>
+                        <div class="file-field input-field">
+                            <div class="btn">
+                                <span>Archivo</span>
+                                <input type="file" name="spreadsheet_file" required>
+                            </div>
+                            <div class="file-path-wrapper">
+                                <input class="file-path validate" type="text" placeholder="Sube tu archivo .csv">
+                            </div>
+                        </div>
+                        <div class="input-field">
+                            <textarea id="file_query" name="file_query" class="materialize-textarea" rows="4" required></textarea>
+                            <label for="file_query">¿Qué quieres saber sobre este archivo?</label>
+                        </div>
+                        <div class="center-align">
+                            <button class="btn waves-effect waves-light" type="submit">Analizar Archivo
+                                <i class="material-icons right">upload_file</i>
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <div class="center-align" style="margin: 20px 0; font-size: 1.5rem; color: #9e9e9e;">
+             O 
+        </div>
+
+        <h5 class="center-align">Conectar a Base de Datos</h5>
 
         <?php if (!$is_connected): ?>
         <!-- Connection Form -->
